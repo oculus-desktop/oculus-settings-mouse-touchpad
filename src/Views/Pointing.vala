@@ -37,7 +37,7 @@ public class MouseTouchpad.PointingView : Switchboard.SettingsPage {
             action_name = "pointing.cursor-size",
             action_target = new Variant.int32 (24),
             child = new Gtk.Image.from_paintable (
-                new Gtk.Svg.from_resource ("/io/elementary/settings/mouse-touchpad/pointing/symbolic.svg")
+                new Gtk.Svg.from_resource ("/com/oculusdesktop/settings/mouse-touchpad/pointing/symbolic.svg")
             ) {
                 pixel_size = 24
             },
@@ -49,7 +49,7 @@ public class MouseTouchpad.PointingView : Switchboard.SettingsPage {
             action_name = "pointing.cursor-size",
             action_target = new Variant.int32 (32),
             child = new Gtk.Image.from_paintable (
-                new Gtk.Svg.from_resource ("/io/elementary/settings/mouse-touchpad/pointing/symbolic.svg") {
+                new Gtk.Svg.from_resource ("/com/oculusdesktop/settings/mouse-touchpad/pointing/symbolic.svg") {
                     weight = 200
                 }
             ) {
@@ -63,7 +63,7 @@ public class MouseTouchpad.PointingView : Switchboard.SettingsPage {
             action_name = "pointing.cursor-size",
             action_target = new Variant.int32 (48),
             child = new Gtk.Image.from_paintable (
-                new Gtk.Svg.from_resource ("/io/elementary/settings/mouse-touchpad/pointing/symbolic.svg") {
+                new Gtk.Svg.from_resource ("/com/oculusdesktop/settings/mouse-touchpad/pointing/symbolic.svg") {
                     weight = 150
                 }
             ) {
