@@ -23,6 +23,7 @@ shared_module(
         dependency('granite-7', version: '>=7.7.0'),
         dependency('gtk4', version: '>=4.22.0'),
         dependency('libxml-2.0'),
+        dependency('oculusdevices-1'),
         switchboard_dep
     ],
     install: true,

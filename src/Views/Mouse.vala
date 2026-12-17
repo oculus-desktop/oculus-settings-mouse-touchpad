@@ -70,6 +70,8 @@ public class MouseTouchpad.MouseView : Switchboard.SettingsPage {
         content_box.append (accel_profile_header);
         content_box.append (accel_profile_box);
         content_box.append (natural_scrolling_box);
+        // What the connected mice can do beyond this, and adding devices to their receiver
+        content_box.append (new OculusDevices.SettingsBox.mouse () { margin_top = 12 });
 
         child = content_box;
 
