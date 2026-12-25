@@ -10,7 +10,8 @@ public class MouseTouchpad.TouchpadView : Switchboard.SettingsPage {
     public TouchpadView () {
         Object (
             icon: new ThemedIcon ("input-touchpad"),
-            title: _("Touchpad")
+            title: _("Touchpad"),
+            description: _("Set pointer speed, tapping and scrolling for the touchpad.")
         );
     }
 

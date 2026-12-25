@@ -22,7 +22,8 @@ public class MouseTouchpad.GesturesView : Switchboard.SettingsPage {
     public GesturesView () {
         Object (
             icon: new ThemedIcon ("mouse-touchpad-gestures"),
-            title: _("Gestures")
+            title: _("Gestures"),
+            description: _("Choose what swiping and pinching with several fingers does.")
         );
     }
 

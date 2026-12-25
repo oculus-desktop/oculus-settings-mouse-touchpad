@@ -8,7 +8,8 @@ public class MouseTouchpad.PointingStickView : Switchboard.SettingsPage {
         Object (
             header: _("Devices"),
             icon: new ThemedIcon ("mouse-touchpad-pointingstick"),
-            title: _("Pointing Stick")
+            title: _("Pointing Stick"),
+            description: _("Set the speed and scrolling of the pointing stick.")
         );
     }
 

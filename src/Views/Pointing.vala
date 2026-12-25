@@ -7,7 +7,8 @@ public class MouseTouchpad.PointingView : Switchboard.SettingsPage {
     public PointingView () {
         Object (
             icon: new ThemedIcon ("mouse-touchpad-pointing"),
-            title: _("Pointing")
+            title: _("Pointing"),
+            description: _("Change the pointer's size, find it on screen, or move it with the keypad.")
         );
     }
 

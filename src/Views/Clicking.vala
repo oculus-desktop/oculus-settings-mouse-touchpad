@@ -8,7 +8,8 @@ public class MouseTouchpad.ClickingView : Switchboard.SettingsPage {
         Object (
             header: _("Behavior"),
             icon: new ThemedIcon ("mouse-touchpad-clicking"),
-            title: _("Clicking")
+            title: _("Clicking"),
+            description: _("Choose how clicking, long presses and double-clicks work.")
         );
     }
 

@@ -8,7 +8,8 @@ public class MouseTouchpad.MouseView : Switchboard.SettingsPage {
         Object (
             header: _("Devices"),
             icon: new ThemedIcon ("input-mouse"),
-            title: _("Mouse")
+            title: _("Mouse"),
+            description: _("Set how fast the pointer moves and which way the wheel scrolls.")
         );
     }
 
