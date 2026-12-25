@@ -1,0 +1,2 @@
+# The Gestures page reads the window manager's gesture settings
+oculus-gala
