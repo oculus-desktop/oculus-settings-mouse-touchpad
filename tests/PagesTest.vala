@@ -50,6 +50,37 @@ static void show (Gtk.Widget page) {
     settle ();
 }
 
+// The pages write to the desktop's own settings: each case starts from the defaults
+static void reset_settings () {
+    string[] ids = {
+        "org.gnome.desktop.a11y.keyboard",
+        "org.gnome.desktop.a11y.mouse",
+        "org.gnome.desktop.interface",
+        "org.gnome.desktop.peripherals.mouse",
+        "org.gnome.desktop.peripherals.pointingstick",
+        "org.gnome.desktop.peripherals.touchpad",
+        "io.elementary.desktop.wm.gestures"
+    };
+    foreach (unowned var id in ids) {
+        var settings = new Settings (id);
+        foreach (var key in settings.settings_schema.list_keys ()) {
+            settings.reset (key);
+        }
+    }
+}
+
+static void set_up (void* fixture) {
+    reset_settings ();
+}
+
+static void tear_down (void* fixture) {
+    foreach (unowned var window in Gtk.Window.list_toplevels ()) {
+        ((Gtk.Window) window).destroy ();
+    }
+    settle ();
+    reset_settings ();
+}
+
 static void clicking () {
     var page = new MouseTouchpad.ClickingView ();
     show (page);
@@ -308,13 +339,15 @@ public static int main (string[] args) {
     Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
     Granite.init ();
-    Test.add_func ("/clicking", clicking);
-    Test.add_func ("/mouse", mouse);
-    Test.add_func ("/pointing-stick", pointing_stick);
-    Test.add_func ("/pointing", pointing);
-    Test.add_func ("/touchpad/tapping", touchpad_tapping);
-    Test.add_func ("/touchpad/scrolling", touchpad_scrolling);
-    Test.add_func ("/gestures", gestures);
-    Test.add_func ("/plug", plug);
+    var pages = new TestSuite ("pages");
+    pages.add (new TestCase ("clicking", set_up, (fixture) => clicking (), tear_down));
+    pages.add (new TestCase ("mouse", set_up, (fixture) => mouse (), tear_down));
+    pages.add (new TestCase ("pointing-stick", set_up, (fixture) => pointing_stick (), tear_down));
+    pages.add (new TestCase ("pointing", set_up, (fixture) => pointing (), tear_down));
+    pages.add (new TestCase ("touchpad-tapping", set_up, (fixture) => touchpad_tapping (), tear_down));
+    pages.add (new TestCase ("touchpad-scrolling", set_up, (fixture) => touchpad_scrolling (), tear_down));
+    pages.add (new TestCase ("gestures", set_up, (fixture) => gestures (), tear_down));
+    pages.add (new TestCase ("plug", set_up, (fixture) => plug (), tear_down));
+    TestSuite.get_root ().add_suite ((owned) pages);
     return Test.run ();
 }
